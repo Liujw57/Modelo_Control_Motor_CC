@@ -39,6 +39,13 @@ A partir de esta base teórica, el procedimiento seguido para extraer los valore
 Además de ignorar los tiempos de reposo inicial y final del ensayo, también se han ignorado los tiempos de estabilización a la hora de obtener la K. Esto se debe a que K representa la referencia estática y no el transitorio entre incrementos.Así que, después de haber definido la cantidad de incrementos o disminuciones que hay en el ensayo, se ha establecido un umbral de diferencia entre cada muestra para saber cuando empieza a ser estable y, ahí obtener todos los valores de la ganancia estática por la relacion ($K = \frac{\Delta y}{\Delta u}$). 
 Respecto a Tau, es basicamente el tiempo en el que el salto ha llegado al 63 % del final. Por lo que se ha hecho una media de todos los Tau del ensayo, así como las K para sacar la función de transferencia.
 
+Las medias resultantes son 0.7710 para tau y 0.7293 para K. Por lo que la función de transferencia es de:
+$$G(s) = \frac{0.7293}{1 + \0.7710 s}$$
+
+Con la función de transferencia, se han asignado los mismos valores de tiempo y ensayo para comprobar que el modelo se comporta de manera equivalente al motor.
+
+Después, se ha hecho a mano un cálculo orientativo para los valores del control PI y, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0.
+
 ### Ensayo de posición en bucle abierto
 <p align="center"> <img src="img/P_BA.png" alt="Valor del ensayo de velocidad"
 style="
