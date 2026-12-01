@@ -80,12 +80,26 @@ m = \frac{-8.42683 - (-6.76969)}{3.55396 - 3.39392} \Rightarrow
 \underline{m = -10.3545}
 $$
 
+Sabiendo que $m = 2$, y la señal de control es $U = 2$, $K$ es:
+
 $$
 K = \frac{m}{\Delta U} \Rightarrow
 K = \frac{-10.3545}{2} \Rightarrow
 \boxed{K = -5.177}
 $$
 
+Para determinar la constante de tiempo $\tau$, se proyecta la recta de equilibrio
+sobre el origen para saber donde intersectaría:
+
+$$
+Y_0 = Y_2 - m X_2 \Rightarrow Y_0 = -6.76969 - (-10.3545)* 3.39392
+$$
+
+Siendo la función de transferencia que modela el sistema en bucle abierto:
+
+$$
+G(s) = - \frac{5.}{}
+$$
 
 
 ### Ensayo de posición en bucle cerrado
