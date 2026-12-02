@@ -50,7 +50,8 @@ Después de haber ido afinando el lugar del cero para el controlador PI y habien
 
 $$\frac{2.77 * (s + 1.25)}{s}$$
 
-Cuyo fformato ISA es (kp=2.77,Ti=0.8):
+Cuyo formato ISA es (kp=2.77,Ti=0.8):
+
 $$\frac{2.77 * (s + (1/0.8)}{s}$$
 
 Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos.
