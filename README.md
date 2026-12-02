@@ -40,11 +40,18 @@ Además de ignorar los tiempos de reposo inicial y final del ensayo, también se
 Respecto a Tau, es basicamente el tiempo en el que el salto ha llegado al 63 % del final. Por lo que se ha hecho una media de todos los Tau del ensayo, así como las K para sacar la función de transferencia.
 
 Las medias resultantes son 0.7710 para tau y 0.7293 para K. Por lo que la función de transferencia es de:
-$$G(s) = \frac{0.7293}{1 + \0.7710 s}$$
+$$G(s) = \frac{0.7293}{1 + 0.7710 s}$$
 
 Con la función de transferencia, se han asignado los mismos valores de tiempo y ensayo para comprobar que el modelo se comporta de manera equivalente al motor.
 
-Después, se ha hecho a mano un cálculo orientativo para los valores del control PI y, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0.
+Después, se ha hecho a mano un cálculo orientativo para los valores del control PI y, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0. Para el cálculo, la sobrescilación requerida era de 4.3% del punto de referencia y un tiempo de estabilización de 3 segundos o menos, todo ello con un error en régimen permanente de cero.
+
+Después de haber ido afinando el lugar del cero para el controlador PI y habiendo probado con diferentes lugares de las raíces. La función del controlador obtenida es de: 
+\frac{2.77 * (s + 1.25)}{s}
+Cuyo fformato ISA es (kp=2.77,Ti=0.8):
+\frac{2.77 * (s + (1/0.8)}{s}
+
+Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos.
 
 ### Ensayo de posición en bucle abierto
 <p align="center"> <img src="img/P_BA.png" alt="Valor del ensayo de velocidad"
