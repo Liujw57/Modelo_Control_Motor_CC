@@ -54,7 +54,13 @@ Cuyo formato ISA es (kp=2.77,Ti=0.8):
 
 $$\frac{2.77 * (s + (1/0.8)}{s}$$
 
-Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos.
+Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos. Además, se comporta de manera correcta ante perturbaciones:
+
+<p align="center"> <img src="test_v_2.77_0.8_0.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
 
 ### Ensayo de posición en bucle abierto
 <p align="center"> <img src="img/P_BA.png" alt="Valor del ensayo de velocidad"
