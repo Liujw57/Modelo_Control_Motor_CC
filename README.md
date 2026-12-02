@@ -47,9 +47,11 @@ Con la función de transferencia, se han asignado los mismos valores de tiempo y
 Después, se ha hecho a mano un cálculo orientativo para los valores del control PI y, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0. Para el cálculo, la sobrescilación requerida era de 4.3% del punto de referencia y un tiempo de estabilización de 3 segundos o menos, todo ello con un error en régimen permanente de cero.
 
 Después de haber ido afinando el lugar del cero para el controlador PI y habiendo probado con diferentes lugares de las raíces. La función del controlador obtenida es de: 
-\frac{2.77 * (s + 1.25)}{s}
+
+$$\frac{2.77 * (s + 1.25)}{s}$$
+
 Cuyo fformato ISA es (kp=2.77,Ti=0.8):
-\frac{2.77 * (s + (1/0.8)}{s}
+$$\frac{2.77 * (s + (1/0.8)}{s}$$
 
 Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos.
 
