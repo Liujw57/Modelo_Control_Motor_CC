@@ -50,10 +50,10 @@ En el ensayo se aplica una señal de 2V al motor y se obtiende los valores de
 la posición.
 
 De la gráfica Posición BA podemos deducir que el comportamiento es de un
-sistema de 1º orden con integrador que se puede aproximar mediante la formula:
+sistema de 1º orden con integrador que se puede aproximar mediante la función de transferencia:
 
 $$ \frac{\Delta Y(s)}{\Delta U(s)} = G(s) =
-\frac{K}{s(1+\tau)}
+\frac{K}{s(1+\tau s)}
 $$
 
 Por lo que se debe determinar:\
@@ -62,7 +62,7 @@ el cambio de la señal de control.\
 Y la constante de tiempo $\tau$, que representa el tiempo que requiere el sistema
 desde que se le proporciona la señar de acción hasta llegar al equilibrio.
 
-De la gráfica Posición BA se puede obtener 3 puntos representativos para
+De la gráfica Posición BA se obtienen 3 puntos representativos para
 el calculo del sistema:\
 P<sub>0</sub> = (2.23232, -2.5901) \
 P<sub>1</sub> = (3.39392, -6.76969) \
@@ -80,7 +80,7 @@ m = \frac{-8.42683 - (-6.76969)}{3.55396 - 3.39392} \Rightarrow
 \underline{m = -10.3545}
 $$
 
-Sabiendo que $m = 2$, y la señal de control es $U = 2$, $K$ es:
+Sabiendo que $m = -10.3545$, y la señal de control es $U = 2$, $K$ es:
 
 $$
 K = \frac{m}{\Delta U} \Rightarrow
@@ -88,19 +88,42 @@ K = \frac{-10.3545}{2} \Rightarrow
 \boxed{K = -5.177}
 $$
 
-Para determinar la constante de tiempo $\tau$, se proyecta la recta de equilibrio
-sobre el origen para saber donde intersectaría:
+Para determinar la constante de tiempo $\tau$, primero debemos obtener la ecuación
+de la recta equilibrio $Eq(x)$:
 
 $$
-Y_0 = Y_2 - m X_2 \Rightarrow Y_0 = -6.76969 - (-10.3545)* 3.39392
+Eq(x) = m(x - X_1) + Y_1 \Rightarrow Eq(x) = -10.3545(x - 3.39392) - 6.76969
+\Rightarrow \\ \Rightarrow Eq(x) = -10.3545x + 28,37265
 $$
 
-Siendo la función de transferencia que modela el sistema en bucle abierto:
+Dado $Eq(x)$ podemos calcular el punto donde la recta equilibrio cruza el eje X, $Eq(x) = 0$:
 
 $$
-G(s) = - \frac{5.}{}
+Eq(x) = 0 \Rightarrow 0 = -10.3545x + 28,37265 \Rightarrow x = \frac{-28.37265}{-10.3545} \Rightarrow
+\\ \Rightarrow x = 2,7401
 $$
 
+Sabiendo que la señal de control se activó en el instante 2.23232, podemos determinar
+que:
+
+$$
+\tau = Eq_0 - X_0 \Rightarrow \tau = 2.7401 - 2.2323 \Rightarrow \tau = 0.5078
+$$
+
+Siendo la función de transferencia que modela el comportamiento del sistema:
+
+$$
+G(s) = - \frac{5.177}{s(1+0.5078s)}
+$$
+
+Simulando la respuesta del modelo frente a un escalon de 2 unidades podemos comprobar
+que la respuesta simulada se asemeja a la real:
+
+<p align="center"> <img src="img/FT_BA.png" alt="Comparación Modelo BA - Real"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
 
 ### Ensayo de posición en bucle cerrado
 
