@@ -158,7 +158,7 @@ style="
 
 Luego, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0. Para el cálculo, la sobrescilación requerida era de 4.3% del punto de referencia y un tiempo de estabilización de 3 segundos o menos, todo ello con un error en régimen permanente de cero.
 
-<p align="center"> <img src="rltool_velocidad.png" alt="Gráfico polos y ceros PI Velocidad"
+<p align="center"> <img src="Rltool_ajuste_Velocidad.png" alt="Gráfico polos y ceros PI Velocidad"
 style="
     max-height:300px;
     width:auto;">
