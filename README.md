@@ -44,7 +44,7 @@ $$G(s) = \frac{0.7293}{1 + 0.7710 s}$$
 
 Con la función de transferencia, se han asignado los mismos valores de tiempo y ensayo para comprobar que el modelo se comporta de manera equivalente al motor. A modo comparativo, este es el funcionamiento del modelo respecto al motor:
 
-<p align="center"> <img src="Velocidad_RealVSModelo" alt="Comportamiento del motor vs Modelo"
+<p align="center"> <img src="Velocidad_RealVSModelo.png" alt="Comportamiento del motor vs Modelo"
 style="
     max-height:300px;
     width:auto;">
