@@ -33,11 +33,34 @@ $$G(s) = \frac{\Delta Y(s)}{\Delta U(s)} = \frac{K}{1 + \tau s}$$
 Donde los parámetros que caracterizan cada tramo de la respuesta del sistema son:
 
 * **Ganancia estática ($K$):** Representa la relación entre el incremento de la salida en régimen permanente y el incremento aplicado en la entrada ($K = \frac{\Delta y}{\Delta u}$). Para calcularla en cada salto se mide el valor inicial y final tanto de la señal de entrada ($\Delta u = u_{fin} - u_{ini}$) como de la variable de salida ($\Delta y = y_{fin} - y_{ini}$).
-* **Constante de tiempo ($\tau$):** Indica la rapidez de respuesta del sistema ante el cambio en la entrada. Se define como el tiempo que tarda la variable de salida $y(t)$ en alcanzar el **$63%$ de su incremento total** ($0.63% \cdot \Delta y$) tomando como origen de tiempos el instante exacto en el que se produce el escalón en la entrada.
+* **Constante de tiempo ($\tau$):** Indica la rapidez de respuesta del sistema ante el cambio en la entrada. Se define como el tiempo que tarda la variable de salida $y(t)$ en alcanzar el 63% de su incremento total (0.63% \cdot \Delta y) tomando como origen de tiempos el instante exacto en el que se produce el escalón en la entrada.
 
 A partir de esta base teórica, el procedimiento seguido para extraer los valores experimentales de cada escalón y obtener los parámetros medios ($\bar{K}$ y $\bar{\tau}$) ha sido el siguiente:
 Además de ignorar los tiempos de reposo inicial y final del ensayo, también se han ignorado los tiempos de estabilización a la hora de obtener la K. Esto se debe a que K representa la referencia estática y no el transitorio entre incrementos.Así que, después de haber definido la cantidad de incrementos o disminuciones que hay en el ensayo, se ha establecido un umbral de diferencia entre cada muestra para saber cuando empieza a ser estable y, ahí obtener todos los valores de la ganancia estática por la relacion ($K = \frac{\Delta y}{\Delta u}$). 
 Respecto a Tau, es basicamente el tiempo en el que el salto ha llegado al 63 % del final. Por lo que se ha hecho una media de todos los Tau del ensayo, así como las K para sacar la función de transferencia.
+
+Las medias resultantes son 0.7710 para tau y 0.7293 para K. Por lo que la función de transferencia es de:
+$$G(s) = \frac{0.7293}{1 + 0.7710 s}$$
+
+Con la función de transferencia, se han asignado los mismos valores de tiempo y ensayo para comprobar que el modelo se comporta de manera equivalente al motor.
+
+Después, se ha hecho a mano un cálculo orientativo para los valores del control PI y, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0. Para el cálculo, la sobrescilación requerida era de 4.3% del punto de referencia y un tiempo de estabilización de 3 segundos o menos, todo ello con un error en régimen permanente de cero.
+
+Después de haber ido afinando el lugar del cero para el controlador PI y habiendo probado con diferentes lugares de las raíces. La función del controlador obtenida es de: 
+
+$$\frac{2.77 * (s + 1.25)}{s}$$
+
+Cuyo formato ISA es (kp=2.77,Ti=0.8):
+
+$$\frac{2.77 * (s + (1/0.8)}{s}$$
+
+Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos. Además, se comporta de manera correcta ante perturbaciones:
+
+<p align="center"> <img src="test_v_2.77_0.8_0.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
 
 ### Ensayo de posición en bucle abierto
 <p align="center"> <img src="img/P_BA.png" alt="Valor del ensayo de velocidad"
