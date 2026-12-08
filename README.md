@@ -4,7 +4,7 @@ de un motor de CC en Matlab.
 
 La comunicación entre el ordenador y el motor se realizar empleando
 la placa NIDAQ USB y una libreria proporcionada por la
-Universidad Politécnica de Valencia. [<sup>1</sup>]()
+Universidad Politécnica de Valencia. [<sup>1</sup>](https://www.upv.es/estudios/master/muimeca/)
 
 El objetivo básico es que cumpla con las siguientes especificaciones:
 - Tiempo de establecimiento ≤ 3s (t<sub>e</sub> ≤ 3s)
@@ -248,7 +248,36 @@ $$
 
 ### Modelo de velocidad
 
-Como explicado en [Ensayo de velocidad](###Ensayo-de-velocidad)
+Como explicado en [Ensayo de velocidad](#ensayo-de-velocidad) el modelo correspondiente
+a la velocidad es:
+
+$$
+G_v(s) = \frac{0.7293}{1 + 0.7710 s}
+$$
+
+### Modelo de posición
+
+Al describir el comportamiento de la posición tanto en bucle cerrado como en bucle
+abierto, se simulará en Matlab[<sup>2</sup>](/lib/plotTF.m) para determinar el modelo con mejor comportamiento tanto
+en bucle cerrado como en bucle abierto:
+
+<p align="center"> <img src="img/Pos_BC_BA.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+En el caso de bucle cerrado, al aplicar el controlador P a ambos modelos, el modelo de BA
+no presenta un comportamiento subamortiguado pudiendo deberse al controlador por lo que
+la simulación no es concluyente
+
+Comparando en el caso de BA, el modelo del motor obtenido del ensayo de BC posee un
+comportamiento más cercano a los obtenidos empiricamente, por lo que el modelo que
+mejor define el comportamiento de la posición es:
+
+$$
+G_p(s) = \frac{6.827}{s^2 + 0.6646s - 1.042}
+$$
 
 
 ## Diseño de controlador
@@ -285,4 +314,187 @@ style="
     max-height:300px;
     width:auto;">
 </p>
+
+### Diseño de controlador de posición
+
+Se debe diseñar un controlador para el modelo $G_p(s) = \frac{6.827}{s^2 + 0.6646s - 1.042}$
+que cumpla los requisitos: $t_e \leq 3s$; $\delta \leq 4.3%$; $e_p = 0$.
+
+Visualizando el lugar de las raíces:
+
+<p align="center"> <img src="img/Ctrl_P_1.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+Al ser uno de los $e_p = 0$ uno de los requisitos, el controlador debe ser un PID,
+por lo que se debe añadir un integrador y dos ceros.
+
+La posición de los ceros se escoge para que el lugar de las raíces pase por el punto
+donde se intersecta la restricción de tiempo y la restricción de sobreoscilación.
+$(-\frac{4}{3}, \frac{4}{3})$.
+
+Mediante el criterio del argumento y superponiendo los ceros, obtenemos que la posición
+del cero es 1.21
+
+Y mediante el criterio del módulo, obtenemos la ganancia $K = 0.51$
+
+<p align="center"> <img src="img/Ctrl_P_2.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+Siendo el controlador $PID_{v1} = \frac{0.51 (s+1.21)^2}{s}$
+
+El controlador se debe cambiar a formato ISA ([Anexo A](#Anexo-A)), obteniendo los valores:
+$K_c = 1.23$, $T_i = 1.653$, $T_d = 0.413$
+
+Al controlar la posición del motor mediante el controlador observamos que el tiempo
+de establecimiento y la sobreoscilación está por encima de las escificaciones.
+
+Por lo que se desplazan los ceros hacia la izquierda para reducir el tiempo de
+establecimiento, y aumentar la ganancia para reducir la sobreoscilación.
+
+Mediante el ojo de buen cubero, se obtiene el controlador
+$PID_{v2} = \frac{1.266 (s+1.4)^2}{s}$, con los valores $K_c = 3.54$, $T_i = 1.4286$, $T_d = 0.3571$
+
+<p align="center"> <img src="img/Ctrl_P_3.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+Aplicando el controlador al motor:
+
+<p align="center"> <img src="img/Test_P_-17_0.48_0.12.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+Observamos que el comportamiento ante cambio de referencia (instantes desde 0 hasta 2s)
+y ante perturbación (segundos 4 y 8) el sistema cumple con los requisitos establecidos.
+
+## Solución
+
+### Velocidad
+
+Para controlar la velocidad del motor, se simular con el modelo
+
+$$
+G_v(s) = \frac{0.7293}{1 + 0.7710 s}
+$$ 
+
+Se aplica un controlador PI
+
+$$
+PI(s) = \frac{2.77(s+1.25)}{s}
+$$
+
+Con los valores ISA: $K_p = 2.77$, $T_i = 0.8$
+
+### Posición
+
+Para controlar la posición del motor, se simular con el modelo
+
+$$
+G_p(s) = \frac{6.827}{s^2 + 0.66 s - 1.04}
+$$ 
+
+Se aplica un controlador PID
+
+$$
+PID(s) = \frac{1.266(s+1.4)^2}{s}
+$$
+
+Con los valores ISA: $K_p = 3.54$, $T_i = 1.43$, $T_d = 0.36$
+
+## Conclusión
+
+El proyecto ha desarrollado de forma satisfactoria un controlador para
+la velocidad y la posición
+
+Se ha reforzado los conocimientos vistos en clase, permitiendo ver conceptos
+abstractos como las funciones de transferencia y el efecto de los polos y ceros.
+
+A parte de reforzar la habilidad de adaptación, ya que pese a realizar los pasos
+de identificación del sistema y creación de un controlador numéricamente, se ha
+tenido que adaptar de forma manual, reconociendo patrones en los efectos que tiene
+varia de posicion los ceros y la ganancia.
+
+Tambien se ha ampliado de forma extensa los conocimientos en Matlab con la creación
+de funciones.
+
+Respecto a la ejecución del proyecto inició de forma ambiciosa queriendo
+implementar una función para poder identificar automáticamente el modelo,
+además de trabajar de forma de forma paralela e independiente, decisiones
+que nos han lastrado en cierta medida.
+
+El empleo de GitHub para facilitar el trabajo en paralelo
+ha sido un error al tener incidencias con el módulo de GitHub en Matlab,
+además de no tener una metodología clara y definida para el trabajo en
+paralelo.
+
+## Anexo A
+
+Para el cambio de formato factorizado a ISA es:
+
+$$
+K_c = K_p (z_1 + z_2)
+$$
+
+$$
+T_i = \frac{z_1 + z_2}{z_1 z_2}
+$$
+
+$$
+T_d = \frac{1}{z_1 + z_2}
+$$
+
+
+## Anexo B - Códigos
+
+El código del proyecto se encuentran en el repositorio
+[Modelo_Control_Motor_CC](https://github.com/Liujw57/Modelo_Control_Motor_CC)
+
+Las funciones propias están en la carpeta /lib/ destacando:
+
+### Datos de Ensayo
+
+Al realizar los ensayos se ha establecido un formato estándarizado de guardado
+que consiste en un documento .txt con 4 columnas. Tiempo, Señal Objetivo,
+Señal de control, Lectura del sensor.
+
+Se emplea la función Datos_Ensayo para recuperar los resultado de los ensayos
+
+    function [Tiempo, Ref, Control, Lectura, Nom_doc] = Datos_Ensayo(a)
+    % var "a" viene determinado por el orden alfabetico de la carpeta Ensayos
+        Nombre_Doc = string({dir(fullfile(pwd, "Ensayos", '*.txt'), SortOrder="natural").name});
+        N_doc = numel(Nombre_Doc);
+    
+        if nargin < 1 || isempty(a)
+            for i=1:N_doc
+                Doc = fullfile(pwd, "Ensayos", Nombre_Doc(i));
+                raw = readmatrix(Doc);
+                Tiempo(i) = {raw(:,1)'};
+                Ref(i) = {raw(:,2)'};
+                Control(i) = {raw(:,3)'};
+                Lectura(i) = {raw(:,4)'};
+                Nom_doc(i) = {replace(extractBefore(Nombre_Doc(i), strlength(Nombre_Doc(i)) - 8), "_", " ")};
+            end
+        else
+            Doc = fullfile(pwd, "Ensayos", Nombre_Doc(a));
+            raw = readmatrix(Doc);
+            Tiempo(1) = {raw(:,1)'};
+            Ref(1) = {raw(:,2)'};
+            Control(1) = {raw(:,3)'};
+            Lectura(1) = {raw(:,4)'};
+            Nom_doc(1) = {replace(extractBefore(Nombre_Doc(a), strlength(Nombre_Doc(a)) - 8), "_", " ")};
+        end
+    
+    end
+
+
 
