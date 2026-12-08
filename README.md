@@ -238,13 +238,25 @@ $$
 c = c' - KcK
 $$
 
+Siendo el modelo que simula el comportamiento del motor:
+
+$$
+Gm(s) = \frac{6.827}{s^2 + 0.6646s - 1.042}
+$$
+
+## Elección de modelo
+
+### Modelo de velocidad
+
+Como explicado en [Ensayo de velocidad](###Ensayo-de-velocidad)
+
 
 ## Diseño de controlador
 
 ### Diseño de controlador de velocidad
 Tras comprobar que el modelo se comporta de manera correspondiente al motor en las simulaciones, se ha hecho a mano un cálculo orientativo para los valores del control PI, obteniendo un comportamiento con mayor sobreoscilación que la solicitada:
 
-<p align="center"> <img src="test_v_PI_mano.png" alt="Comportamiento del motor con PI inicial"
+<p align="center"> <img src="img/test_v_PI_mano.png" alt="Comportamiento del motor con PI inicial"
 style="
     max-height:300px;
     width:auto;">
@@ -252,7 +264,7 @@ style="
 
 Luego, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0. Para el cálculo, la sobrescilación requerida era de 4.3% del punto de referencia y un tiempo de estabilización de 3 segundos o menos, todo ello con un error en régimen permanente de cero.
 
-<p align="center"> <img src="Rltool_ajuste_Velocidad.png" alt="Gráfico polos y ceros PI Velocidad"
+<p align="center"> <img src="img/Rltool_ajuste_Velocidad.png" alt="Gráfico polos y ceros PI Velocidad"
 style="
     max-height:300px;
     width:auto;">
@@ -268,7 +280,7 @@ $$\frac{2.77 * (s + (1/0.8)}{s}$$
 
 Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos. Además, se comporta de manera correcta ante perturbaciones:
 
-<p align="center"> <img src="test_v_2.77_0.8_0.png" alt="Comportamiento del motor"
+<p align="center"> <img src="img/test_v_2.77_0.8_0.png" alt="Comportamiento del motor"
 style="
     max-height:300px;
     width:auto;">
