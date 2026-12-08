@@ -63,7 +63,7 @@ style="
 </p>
 
 ### Ensayo de posición en bucle abierto
-<p align="center"> <img src="img/P_BA.png" alt="Valor del ensayo de velocidad"
+<p align="center"> <img src="img/P_BA.png" alt="Valor del ensayo de posición BA"
 style="
     max-height:300px;
     width:auto;">
@@ -75,7 +75,8 @@ la posición.
 De la gráfica Posición BA podemos deducir que el comportamiento es de un
 sistema de 1º orden con integrador que se puede aproximar mediante la función de transferencia:
 
-$$ \frac{\Delta Y(s)}{\Delta U(s)} = G(s) =
+$$
+\frac{\Delta Y(s)}{\Delta U(s)} = G(s) =
 \frac{K}{s(1+\tau s)}
 $$
 
@@ -144,9 +145,110 @@ que la respuesta simulada se asemeja a la real:
 
 <p align="center"> <img src="img/FT_BA.png" alt="Comparación Modelo BA - Real"
 style="
-    max-height:300px;
+    max-height:200px;
     width:auto;">
 </p>
 
 ### Ensayo de posición en bucle cerrado
+
+Para el ensayo de bucle cerrado, se establece un valor objetivo, y mediante un
+controlador P, se alcanza el objetivo con un comportamiento subamortiguado.
+
+<p align="center"> <img src="img/FT_BC.png" alt="Valor del ensayo de posición BC"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+El comportamiento corresponde a un sistema de 2º orden subamortiguado.
+La formual del modelo es:
+
+$$
+\frac{\Delta Y(s)}{\Delta U(s)} = G(s) =
+\frac{{K\omega_n}^2}{s^2+2\xi\omega_ns+{\omega_n}^2}
+$$
+
+Los parametros a identificar son:
+
+$K$, Ganacia estática:
+
+Es la tasa de incremento de la salida por el incremento
+de la señar de control:
+
+$$
+K = \frac{\Delta y}{\Delta u} \Rightarrow K = \frac{y_{fin} - y_{ini}}{u_{fin} - u_{ini}}
+$$
+
+$$
+K = \frac{5.1423 - (-0.4262)}{5 - 0} \Rightarrow K = 1.1137
+$$
+
+$\xi$, Coeficiente de amortiguación.
+
+$$
+\xi = \sqrt{\frac{\ln^2{\delta}}{\ln^2{\delta} + \pi ^2}}
+$$
+
+Para determinar $\xi$ es necesario conocer la sobreoscilación $\delta$:
+
+$$
+\delta = \frac{y_{max} - y_{fin}}{\Delta y}
+$$
+
+$$
+\delta = \frac{9.0808 - 5.1423}{9.0808 - (-0.4262)} \Rightarrow \delta = 0.7073
+$$
+
+$$
+\xi = \sqrt{\frac{\ln^2{0.7073}}{\ln^2{0.7073} + \pi ^2}} \Rightarrow \xi = 0.1096
+$$
+
+$\omega$, Pulsación natural.
+
+$$
+\omega_n = \frac{2\pi}{t_p \sqrt{1 - \xi^2}}
+$$
+
+$$
+\omega_n = \frac{2\pi}{2.0843 \sqrt{1 - 0.1096^2}} \Rightarrow \omega_n = 3.0328
+$$
+
+Conociendo los parámetros, el modelo del sistema es:
+
+$$
+G(s) = \frac{10.24}{s^2 + 0.6646s + 9.198}
+$$
+
+El sistema está constituido por el motor y el controlador P, por lo que se debe aislar el motor:
+
+$$
+G(s) = \frac{Kc G_m(s)}{1+Kc G_m(s)}
+$$
+
+Sabiendo que $G_m(s)$ es un sistema de 2º orden con forma $\frac{K}{as^2 + bs + c}$.
+simplificando la formula anterior obtenemos la igualdad entre el sistema medido $G(s)$ y
+el motor $G_m(s)$:
+
+$$
+\frac{K'}{a's^2 + b's + c'} = \frac{KcK}{as^2 + bs + (c+KcK)}
+$$
+
+Despejando los términos:
+
+$$
+K = \frac{K'}{Kc}
+$$
+$$
+a = a'
+$$
+$$
+b = b'
+$$
+$$
+c = c' - KcK
+$$
+
+
+
+
 
