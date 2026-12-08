@@ -42,25 +42,15 @@ Respecto a Tau, es basicamente el tiempo en el que el salto ha llegado al 63 % d
 Las medias resultantes son 0.7710 para tau y 0.7293 para K. Por lo que la función de transferencia es de:
 $$G(s) = \frac{0.7293}{1 + 0.7710 s}$$
 
-Con la función de transferencia, se han asignado los mismos valores de tiempo y ensayo para comprobar que el modelo se comporta de manera equivalente al motor.
+Con la función de transferencia, se han asignado los mismos valores de tiempo y ensayo para comprobar que el modelo se comporta de manera equivalente al motor. A modo comparativo, este es el funcionamiento del modelo respecto al motor:
 
-Después, se ha hecho a mano un cálculo orientativo para los valores del control PI y, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0. Para el cálculo, la sobrescilación requerida era de 4.3% del punto de referencia y un tiempo de estabilización de 3 segundos o menos, todo ello con un error en régimen permanente de cero.
-
-Después de haber ido afinando el lugar del cero para el controlador PI y habiendo probado con diferentes lugares de las raíces. La función del controlador obtenida es de: 
-
-$$\frac{2.77 * (s + 1.25)}{s}$$
-
-Cuyo formato ISA es (kp=2.77,Ti=0.8):
-
-$$\frac{2.77 * (s + (1/0.8)}{s}$$
-
-Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos. Además, se comporta de manera correcta ante perturbaciones:
-
-<p align="center"> <img src="test_v_2.77_0.8_0.png" alt="Comportamiento del motor"
+<p align="center"> <img src="Velocidad_RealVSModelo.png" alt="Comportamiento del motor vs Modelo"
 style="
     max-height:300px;
     width:auto;">
 </p>
+
+
 
 ### Ensayo de posición en bucle abierto
 <p align="center"> <img src="img/P_BA.png" alt="Valor del ensayo de posición BA"
@@ -249,6 +239,38 @@ c = c' - KcK
 $$
 
 
+## Diseño de controlador
 
+### Diseño de controlador de velocidad
+Tras comprobar que el modelo se comporta de manera correspondiente al motor en las simulaciones, se ha hecho a mano un cálculo orientativo para los valores del control PI, obteniendo un comportamiento con mayor sobreoscilación que la solicitada:
 
+<p align="center"> <img src="test_v_PI_mano.png" alt="Comportamiento del motor con PI inicial"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+Luego, se ha acabado de afinar este con la función rltool de matlab, añadiento un integrador y un solo 0. Para el cálculo, la sobrescilación requerida era de 4.3% del punto de referencia y un tiempo de estabilización de 3 segundos o menos, todo ello con un error en régimen permanente de cero.
+
+<p align="center"> <img src="Rltool_ajuste_Velocidad.png" alt="Gráfico polos y ceros PI Velocidad"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
+
+Después de haber ido afinando el lugar del cero para el controlador PI y habiendo probado con diferentes lugares de las raíces. La función del controlador obtenida es de: 
+
+$$\frac{2.77 * (s + 1.25)}{s}$$
+
+Cuyo formato ISA es (kp=2.77,Ti=0.8):
+
+$$\frac{2.77 * (s + (1/0.8)}{s}$$
+
+Después, se ha ido probando con diferentes valores que no sobreoscila más de un 4.3% con los límites gráficos y el tiempo de oscilación siempre es menor o igual a 3 segundos. Además, se comporta de manera correcta ante perturbaciones:
+
+<p align="center"> <img src="test_v_2.77_0.8_0.png" alt="Comportamiento del motor"
+style="
+    max-height:300px;
+    width:auto;">
+</p>
 
